@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synvora — Where Ideas Meet AI</title>
+<meta name="theme-color" content="#0b0f19">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff8ec;--ink:#191423;--mut:#6b6478;--line:#191423}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);
+background-image:radial-gradient(#f3d9a4 1.6px,transparent 1.6px);background-size:26px 26px}
+a{color:inherit;text-decoration:none}
+.layout{max-width:1180px;margin:0 auto;padding:0 20px}
+aside{position:static;width:auto;height:auto;border:none;background:none;padding:26px 0 0;overflow:visible}
+.logo{font-size:30px;font-weight:900}
+.logo span{background:#ffcf3f;padding:0 10px;border:2.5px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(-2deg)}
+.tag{font-size:15px;color:var(--mut);margin:14px 0 20px;font-weight:600}
+.navbtn{display:inline-flex;width:auto;background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;margin-right:10px;box-shadow:4px 4px 0 var(--line)}
+.navbtn.on{background:#191423;color:#ffcf3f;border-color:var(--line)}
+.navbtn .n{background:#ffcf3f;color:var(--ink)}
+.side-h{display:none}
+#catList{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.catbtn{width:auto;background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.catbtn:hover{background:#ffe9a8;color:var(--ink)}
+.catbtn.on{background:#ff6b9d;color:#fff}
+.side-foot{display:none}
+main{padding:26px 0 50px;max-width:none}
+.hero h1{font-size:clamp(40px,6.5vw,68px);font-weight:900;letter-spacing:-2px;line-height:1.02}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,#7ee8c7 58%)}
+.hero p{color:var(--mut);font-size:17px;font-weight:600}
+.searchbar input{background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--line)}
+.tgl{background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--line)}
+.tgl.on{background:#7ee8c7;color:var(--ink);border-color:var(--line)}
+#count{color:var(--mut)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.row{display:block;background:#fff;border:2.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line);margin:0}
+a.row:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 var(--line);background:#fff;border-color:var(--line)}
+.avatar{width:54px;height:54px;border-radius:16px;border:2.5px solid var(--line);font-size:23px;margin-bottom:12px}
+.row .nm{font-size:19px}
+.row .ds{color:var(--mut);font-size:14px}
+.row .meta{margin-top:14px}
+.badge{border:2px solid var(--line)}
+.p-Free{background:#b8f1cc;color:#14532d}.p-Freemium{background:#ffe9a8;color:#713f12}.p-Paid{background:#e7e2f5;color:#3b2d5c}
+.catlab{color:#d6336c}
+.go{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.prompt-txt{background:#fff8ec;border:2px dashed #d9c48f;color:#4a3f2a}
+.copy{background:#191423;color:#ffcf3f;border:2.5px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 rgba(25,20,35,.35)}
+.empty{color:var(--mut)}
+.more h2{font-size:26px;font-weight:900}
+.more-card{background:#fff;border:2.5px solid var(--line);border-top:8px solid var(--a);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
+.more-card .ds{color:var(--mut)}
+footer{color:var(--mut)}
+.mobile-nav{display:none!important}
+
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.logo-wrap{width:54px;height:54px;flex-shrink:0}
+.tool-logo{width:54px;height:54px;border-radius:16px;border:2.5px solid var(--line);background:#fff;object-fit:contain;padding:7px}
+.card-head .avatar{margin:0;width:54px;height:54px;align-items:center;justify-content:center}
+.card-head .mid{flex:1;min-width:0}
+.card-head .fav{margin-left:auto;align-self:flex-start}
+.row{display:flex;flex-direction:column}
+.row .ds{flex:1}
+.row .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+</style></head><body>
+<div class="layout">
+<aside>
+  <div class="logo">🤖 Syn<span>vora</span></div>
+  <div class="tag">Where ideas meet AI. Find the right tool, and the right words to use it.</div>
+  <button class="navbtn on" id="navTools" onclick="showTab('tools')">🛠️ AI Tools <span class="n" id="nTools"></span></button>
+  <button class="navbtn" id="navPrompts" onclick="showTab('prompts')">💬 Prompts <span class="n" id="nPrompts"></span></button>
+  <div class="side-h">Categories</div>
+  <div id="catList"></div>
+  <div class="side-foot">100% free · No sign-up<br>Curated by <b>nuvish</b><br><br><a href="#" onclick="shareTool(this);return false" style="color:var(--acc);font-weight:700">↗ Share Synvora</a></div>
+</aside>
+<main>
+  <div class="mobile-nav">
+    <button id="mTools" class="on" onclick="showTab('tools')">🛠️ AI Tools</button>
+    <button id="mPrompts" onclick="showTab('prompts')">💬 Prompts</button>
+  </div>
+  <div class="hero">
+    <h1>Find the right <em>AI</em> for the job.</h1>
+    <p>Hand-picked AI tools and ready-to-use prompts — free, no sign-up, no noise.</p>
+  </div>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="Search tools or prompts…">
+    <button class="tgl" id="freeTgl" onclick="toggleFree(this)">🆓 Free only</button>
+    <button class="tgl" id="favTgl" onclick="toggleFav(this)">⭐ Favorites</button>
+  </div>
+  <div id="count"></div>
+  <div id="list"></div>
+  <div class="more"><h2>More free tools by nuvish</h2><div class="more-grid" id="moreGrid"></div></div>
+  <footer>Made with ♥ by nuvish · Listings are curated — pricing may change, check the tool's site.</footer>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const TOOLS = [
+  {n:'ChatGPT', d:'The most popular AI chatbot for writing, coding, brainstorming and everyday questions.', c:'Chat', p:'Freemium', u:'https://chatgpt.com'},
+  {n:'Claude', d:'Anthropic AI assistant known for long documents, careful reasoning and coding.', c:'Chat', p:'Freemium', u:'https://claude.ai'},
+  {n:'Gemini', d:'Google AI chatbot built into Search, Gmail and Android, with live web access.', c:'Chat', p:'Freemium', u:'https://gemini.google.com'},
+  {n:'Copilot', d:'Microsoft AI assistant in Windows, Edge and Office for chat, search and drafting.', c:'Chat', p:'Freemium', u:'https://copilot.microsoft.com'},
+  {n:'Meta AI', d:'Free AI assistant inside WhatsApp, Instagram and Facebook.', c:'Chat', p:'Free', u:'https://meta.ai'},
+  {n:'Perplexity', d:'AI search engine that answers with sources cited.', c:'Chat', p:'Freemium', u:'https://perplexity.ai'},
+  {n:'DeepSeek', d:'Low-cost, high-quality AI chatbot and reasoning models.', c:'Chat', p:'Freemium', u:'https://deepseek.com'},
+  {n:'Midjourney', d:'The go-to AI image generator for artistic, high-quality images.', c:'Image', p:'Paid', u:'https://midjourney.com'},
+  {n:'DALL·E', d:'OpenAI image generator inside ChatGPT, great at following detailed prompts.', c:'Image', p:'Freemium', u:'https://openai.com/index/dall-e-3/'},
+  {n:'Stable Diffusion', d:'Open-source image model you can run free on your own computer.', c:'Image', p:'Free', u:'https://stability.ai'},
+  {n:'Flux', d:'Fast, realistic image generation from Black Forest Labs.', c:'Image', p:'Freemium', u:'https://blackforestlabs.ai'},
+  {n:'Ideogram', d:'AI image generator that renders text inside images unusually well.', c:'Image', p:'Freemium', u:'https://ideogram.ai'},
+  {n:'Leonardo AI', d:'Image generator with fine-tuned styles for game art, illustration and design.', c:'Image', p:'Freemium', u:'https://leonardo.ai'},
+  {n:'Adobe Firefly', d:'Commercially safe image generation built into Photoshop and Adobe tools.', c:'Image', p:'Freemium', u:'https://firefly.adobe.com'},
+  {n:'Runway', d:'AI video generation and editing tools for creators and studios.', c:'Video', p:'Freemium', u:'https://runwayml.com'},
+  {n:'Pika', d:'Turn text or images into short AI video clips.', c:'Video', p:'Freemium', u:'https://pika.art'},
+  {n:'Sora', d:'OpenAI text-to-video model for realistic, longer video scenes.', c:'Video', p:'Paid', u:'https://sora.com'},
+  {n:'Kling', d:'High-quality AI video generator, strong at motion and realism.', c:'Video', p:'Freemium', u:'https://klingai.com'},
+  {n:'HeyGen', d:'AI avatar videos: type text, get a talking presenter video.', c:'Video', p:'Freemium', u:'https://heygen.com'},
+  {n:'Synthesia', d:'Business AI videos with avatars in 140+ languages, no camera needed.', c:'Video', p:'Paid', u:'https://synthesia.io'},
+  {n:'GitHub Copilot', d:'AI pair programmer that autocompletes code in your editor.', c:'Code', p:'Freemium', u:'https://github.com/features/copilot'},
+  {n:'Cursor', d:'AI-first code editor built for chatting with and editing your codebase.', c:'Code', p:'Freemium', u:'https://cursor.com'},
+  {n:'Windsurf', d:'Agentic AI IDE that plans and writes multi-file changes.', c:'Code', p:'Freemium', u:'https://windsurf.com'},
+  {n:'Tabnine', d:'Private, fast AI code completion for teams and individuals.', c:'Code', p:'Freemium', u:'https://tabnine.com'},
+  {n:'Replit AI', d:'Build and ship apps in the browser with AI help.', c:'Code', p:'Freemium', u:'https://replit.com'},
+  {n:'Jasper', d:'AI writing platform for marketing copy, blogs and brand voice.', c:'Writing', p:'Paid', u:'https://jasper.ai'},
+  {n:'Copy.ai', d:'AI copywriter for ads, emails and social posts.', c:'Writing', p:'Freemium', u:'https://copy.ai'},
+  {n:'Grammarly', d:'Grammar, clarity and tone checker with AI rewriting.', c:'Writing', p:'Freemium', u:'https://grammarly.com'},
+  {n:'Notion AI', d:'AI writing and summaries inside Notion docs and wikis.', c:'Writing', p:'Paid', u:'https://notion.so'},
+  {n:'ElevenLabs', d:'The most realistic AI voices for narration, dubbing and voiceovers.', c:'Audio', p:'Freemium', u:'https://elevenlabs.io'},
+  {n:'Suno', d:'Generate full songs from a text prompt in seconds.', c:'Audio', p:'Freemium', u:'https://suno.com'},
+  {n:'Udio', d:'AI music generator for songs with vocals in many styles.', c:'Audio', p:'Freemium', u:'https://udio.com'},
+  {n:'Murf AI', d:'Studio-quality AI voiceovers for videos and presentations.', c:'Audio', p:'Freemium', u:'https://murf.ai'},
+  {n:'Otter.ai', d:'AI meeting notes: live transcription, summaries and action items.', c:'Productivity', p:'Freemium', u:'https://otter.ai'},
+  {n:'Fireflies', d:'AI assistant that records, transcribes and searches meetings.', c:'Productivity', p:'Freemium', u:'https://fireflies.ai'},
+  {n:'Motion', d:'AI calendar and task manager that auto-plans your day.', c:'Productivity', p:'Paid', u:'https://motion.app'}
+];
+const PROMPTS = [
+  {t:'Blog post outline', c:'Writing', x:'Write a detailed outline for a blog post about [topic]. Audience: [audience]. Include a strong intro hook, 5 main sections with sub-points, and a conclusion with a call to action.'},
+  {t:'Rewrite in simple English', c:'Writing', x:'Rewrite the following text in simple, clear English that a 15-year-old can understand. Keep all key facts, remove jargon, and keep the same tone: [paste text]'},
+  {t:'Professional email', c:'Writing', x:'Write a short, polite, professional email about [subject]. Context: [details]. Tone: friendly but formal. Keep it under 120 words.'},
+  {t:'Explain this code', c:'Coding', x:'Explain the following code line by line in simple terms. Then summarize what it does in one paragraph and point out any risky parts: [paste code]'},
+  {t:'Debug my code', c:'Coding', x:'This code throws this error: [error]. Here is the code: [paste code]. Find the bug, explain why it happens, and give the fixed code.'},
+  {t:'Write a regex', c:'Coding', x:'Write a regular expression that matches [describe pattern, e.g. email addresses]. Explain each part of the regex briefly, and give 3 examples that match and 2 that do not.'},
+  {t:'Code review', c:'Coding', x:'Review the following code for bugs, performance issues, and readability. List issues by severity and suggest fixes with example code: [paste code]'},
+  {t:'Fix a bug properly', c:'Coding', x:'I have a bug: [describe the bug and how to reproduce it]. Here is the relevant code: [paste code]. The expected behavior is: [expected]. 1) Help me reproduce and isolate the issue, 2) explain the root cause in simple terms, 3) give the fixed code, 4) tell me how to verify the fix works, and 5) suggest one change that would prevent this bug from coming back.'},
+  {t:'Fix with minimal changes', c:'Coding', x:'Fix this bug with the smallest possible change: [describe the bug]. Code: [paste code]. Do not refactor unrelated code or change the structure. Explain what caused it, show only the lines that change, and warn me about any side effects or edge cases your fix might introduce.'},
+  {t:'Add a new feature', c:'Coding', x:'I want to add this feature: [describe the feature and who it is for]. Here is the existing code it touches: [paste relevant code]. 1) First explain how the current code works in brief, 2) give a step-by-step implementation plan, 3) write the new code following the existing style, 4) list edge cases to handle, and 5) suggest how to test it.'},
+  {t:'Plan a feature first', c:'Coding', x:'Before writing code, plan this feature for me: [describe the feature]. Current stack/codebase: [details]. Break it into small steps, list the files or functions that will change, note any API or database changes, flag risks and unknowns, and tell me what to build first. No code yet — plan only.'},
+  {t:'Ad copy variations', c:'Marketing', x:'Write 5 ad copy variations for [product/service]. Target audience: [audience]. Each under 25 words, each with a different angle: emotional, logical, funny, urgent, and social proof.'},
+  {t:'Instagram captions', c:'Marketing', x:'Write 5 Instagram captions for [post topic]. Include relevant hashtags and a call to action. Tone: [fun / professional / inspirational].'},
+  {t:'SEO blog titles', c:'Marketing', x:'Give me 10 SEO-friendly blog titles for the keyword [keyword]. Mix how-to, listicle, and question formats. Keep each under 60 characters.'},
+  {t:'Explain like I am 12', c:'Study', x:'Explain [topic] to me like I am 12 years old. Use a real-life analogy, keep it under 200 words, and end with one fun fact.'},
+  {t:'Quiz me', c:'Study', x:'Quiz me on [topic] with 5 questions, one at a time. Wait for my answer after each question, then tell me if I was right and explain briefly.'},
+  {t:'Notes to flashcards', c:'Study', x:'Turn these notes into 10 flashcard-style question and answer pairs. Keep answers under 20 words each: [paste notes]'},
+  {t:'Validate a business idea', c:'Business', x:'Validate this business idea: [idea]. Who is the target customer, what problem does it solve, who are 3 competitors, what is the biggest risk, and what is the first test I should run?'},
+  {t:'Resume bullet improver', c:'Business', x:'Rewrite these resume bullet points with strong action verbs and measurable results. Keep each bullet to one line: [paste bullets]'},
+  {t:'Meeting agenda', c:'Business', x:'Create a 30-minute meeting agenda for [meeting purpose]. Attendees: [roles]. Include time blocks, one decision to be made, and action items at the end.'},
+  {t:'Portrait photo prompt', c:'Image', x:'A cinematic portrait photograph of [subject], soft golden-hour light, shallow depth of field, 85mm lens, ultra realistic, high detail'},
+  {t:'Logo design prompt', c:'Image', x:'Minimalist logo for [brand], [style: modern / playful / luxury], flat vector style, simple shapes, [colors], clean background, professional branding'},
+  {t:'Story starter', c:'Fun', x:'Start a short story with this premise: [premise]. Write the first 200 words with a strong hook and one surprising twist at the end.'},
+  {t:'Travel itinerary', c:'Fun', x:'Plan a [number]-day trip to [place] on a budget of [budget]. Include must-see places, local food to try, and one offbeat experience per day.'}
+];
+const MORE=[
+ {n:'Beamo Web',i:'📤',d:'Share files between browsers — no app, no uploads.',u:'https://beamo.nuvish.dev',a:'#38bdf8'},
+ {n:'LinkGrid',i:'🔳',d:'QR codes that never expire, in your style.',u:'https://linkgrid.nuvish.dev',a:'#818cf8'},
+ {n:'SlimByte',i:'🖼️',d:'Compress images in your browser — private, fast.',u:'https://slimbyte.nuvish.dev',a:'#34d399'},
+ {n:'InstaKit',i:'📸',d:'Find who does not follow you back on Instagram.',u:'https://instakit.nuvish.dev',a:'#f472b6'},
+ {n:'InvoKit',i:'🧾',d:'Free GST invoice generator with templates.',u:'https://nuvish.dev/InvoKit/',a:'#fbbf24'}];
+let tab='tools',cat='All',q='',freeOnly=false,favOnly=false,shown=[];
+let favs=JSON.parse(localStorage.getItem('synvora-favs')||'[]');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hues=['#0284c7','#6366f1','#db2777','#059669','#d97706','#7c3aed','#0891b2','#dc2626'];
+const hue=n=>hues[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%hues.length];
+const isFav=k=>favs.includes(k);
+function toggleFavItem(e,k){e.preventDefault();e.stopPropagation();favs=isFav(k)?favs.filter(f=>f!==k):[...favs,k];localStorage.setItem('synvora-favs',JSON.stringify(favs));render();}
+const star=k=>'<button class="fav" onclick="toggleFavItem(event,\''+k.replace(/'/g,"\\'")+'\')">'+(isFav(k)?'⭐':'☆')+'</button>';
+function cats(){return ['All',...new Set((tab==='tools'?TOOLS:PROMPTS).map(x=>x.c))];}
+function renderCats(){$('catList').innerHTML=cats().map(c=>'<button class="catbtn'+(c===cat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');}
+function setCat(c){cat=c;renderCats();render();}
+function showTab(t){tab=t;cat='All';
+ $('navTools').classList.toggle('on',t==='tools');$('navPrompts').classList.toggle('on',t==='prompts');
+ $('mTools').classList.toggle('on',t==='tools');$('mPrompts').classList.toggle('on',t==='prompts');
+ $('freeTgl').style.display=t==='tools'?'':'none';renderCats();render();}
+function toggleFree(b){freeOnly=!freeOnly;b.classList.toggle('on',freeOnly);render();}
+function toggleFav(b){favOnly=!favOnly;b.classList.toggle('on',favOnly);render();}
+function render(){
+ if(tab==='tools'){
+  const list=TOOLS.filter(t=>(cat==='All'||t.c===cat)&&(!freeOnly||t.p==='Free')&&(!favOnly||isFav('tool:'+t.n))&&(t.n+' '+t.d+' '+t.c).toLowerCase().includes(q));
+  $('count').textContent=list.length+' of '+TOOLS.length+' tools';
+  $('list').innerHTML=list.length?list.map(t=>{const dom=new URL(t.u).hostname;return '<a class="row" href="'+t.u+'" target="_blank" rel="noopener"><div class="card-head"><div class="logo-wrap"><img class="tool-logo" src="https://www.google.com/s2/favicons?domain='+dom+'&sz=128" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="avatar" style="display:none;background:linear-gradient(135deg,'+hue(t.n)+',#1e293b)">'+esc(t.n[0])+'</div></div><div class="mid"><div class="nm">'+esc(t.n)+'</div><div class="catlab">'+t.c+'</div></div>'+star('tool:'+t.n)+'</div><div class="ds">'+esc(t.d)+'</div><div class="meta"><span class="badge p-'+t.p+'">'+t.p+'</span><span class="go">Visit →</span></div></a>';}).join(''):'<div class="empty">No tools match — try another search.</div>';
+ }else{
+  shown=PROMPTS.filter(p=>(cat==='All'||p.c===cat)&&(!favOnly||isFav('prompt:'+p.t))&&(p.t+' '+p.x+' '+p.c).toLowerCase().includes(q));
+  $('count').textContent=shown.length+' of '+PROMPTS.length+' prompts';
+  $('list').innerHTML=shown.length?shown.map((p,i)=>'<div class="row" style="display:block"><div style="display:flex;gap:14px;align-items:center"><div class="avatar" style="background:linear-gradient(135deg,'+hue(p.t)+',#1e293b)">💬</div><div class="mid"><div class="nm">'+esc(p.t)+'</div><div class="catlab">'+p.c+'</div></div>'+star('prompt:'+p.t)+'</div><div class="prompt-txt">'+esc(p.x)+'</div><button class="copy" onclick="copyPrompt(this,'+i+')">📋 Copy prompt</button></div>').join(''):'<div class="empty">No prompts match — try another search.</div>';
+ }
+}
+function copyPrompt(btn,i){const txt=shown[i].x;const done=()=>{btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='📋 Copy prompt',1500);};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done).catch(()=>fb(txt,done));else fb(txt,done);}
+function fb(txt,done){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+async function shareTool(btn){const url=location.href;
+ if(navigator.share){try{await navigator.share({title:document.title,url});return;}catch(e){if(e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(url);btn.textContent='Copied ✓';}catch(e){}}
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
+$('nTools').textContent=TOOLS.length;$('nPrompts').textContent=PROMPTS.length;
+$('moreGrid').innerHTML=MORE.map(m=>'<a class="more-card" style="--a:'+m.a+'" href="'+m.u+'" target="_blank" rel="noopener"><div style="font-size:26px">'+m.i+'</div><div class="nm">'+m.n+'</div><div class="ds">'+m.d+'</div></a>').join('');
+renderCats();render();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0190c2acb1d3447681b44cb1c8fb3c0a"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
