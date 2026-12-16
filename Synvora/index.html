@@ -1,126 +1,148 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Synvora — Where Ideas Meet AI</title>
-<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#4c1d95">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#fff8ec;--ink:#191423;--mut:#6b6478;--line:#191423}
-body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);
-background-image:radial-gradient(#f3d9a4 1.6px,transparent 1.6px);background-size:26px 26px}
-a{color:inherit;text-decoration:none}
-.layout{max-width:1180px;margin:0 auto;padding:0 20px}
-aside{position:static;width:auto;height:auto;border:none;background:none;padding:26px 0 0;overflow:visible}
-.logo{font-size:30px;font-weight:900}
-.logo span{background:#ffcf3f;padding:0 10px;border:2.5px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(-2deg)}
-.tag{font-size:15px;color:var(--mut);margin:14px 0 20px;font-weight:600}
-.navbtn{display:inline-flex;width:auto;background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;margin-right:10px;box-shadow:4px 4px 0 var(--line)}
-.navbtn.on{background:#191423;color:#ffcf3f;border-color:var(--line)}
-.navbtn .n{background:#ffcf3f;color:var(--ink)}
-.side-h{display:none}
-#catList{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.catbtn{width:auto;background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
-.catbtn:hover{background:#ffe9a8;color:var(--ink)}
-.catbtn.on{background:#ff6b9d;color:#fff}
-.side-foot{display:none}
-main{padding:26px 0 50px;max-width:none}
-.hero h1{font-size:clamp(40px,6.5vw,68px);font-weight:900;letter-spacing:-2px;line-height:1.02}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,#7ee8c7 58%)}
-.hero p{color:var(--mut);font-size:17px;font-weight:600}
-.searchbar input{background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--line)}
-.tgl{background:#fff;border:2.5px solid var(--line);color:var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--line)}
-.tgl.on{background:#7ee8c7;color:var(--ink);border-color:var(--line)}
-#count{color:var(--mut)}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-.row{display:block;background:#fff;border:2.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line);margin:0}
-a.row:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 var(--line);background:#fff;border-color:var(--line)}
-.avatar{width:54px;height:54px;border-radius:16px;border:2.5px solid var(--line);font-size:23px;margin-bottom:12px}
-.row .nm{font-size:19px}
-.row .ds{color:var(--mut);font-size:14px}
-.row .meta{margin-top:14px}
-.badge{border:2px solid var(--line)}
-.p-Free{background:#b8f1cc;color:#14532d}.p-Freemium{background:#ffe9a8;color:#713f12}.p-Paid{background:#e7e2f5;color:#3b2d5c}
-.catlab{color:#d6336c}
-.go{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.prompt-txt{background:#fff8ec;border:2px dashed #d9c48f;color:#4a3f2a}
-.copy{background:#191423;color:#ffcf3f;border:2.5px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 rgba(25,20,35,.35)}
-.empty{color:var(--mut)}
-.more h2{font-size:26px;font-weight:900}
-.more-card{background:#fff;border:2.5px solid var(--line);border-top:8px solid var(--a);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
-.more-card .ds{color:var(--mut)}
-footer{color:var(--mut)}
-.mobile-nav{display:none!important}
-
-.card-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.logo-wrap{width:54px;height:54px;flex-shrink:0}
-.tool-logo{width:54px;height:54px;border-radius:16px;border:2.5px solid var(--line);background:#fff;object-fit:contain;padding:7px}
-.card-head .avatar{margin:0;width:54px;height:54px;align-items:center;justify-content:center}
-.card-head .mid{flex:1;min-width:0}
-.card-head .fav{margin-left:auto;align-self:flex-start}
-.row{display:flex;flex-direction:column}
-.row .ds{flex:1}
-.row .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-
-/* spacing polish */
-.layout{padding:0 24px}
-aside{padding-top:32px}
-.hero{margin-top:8px}
-.searchbar{gap:12px;margin:30px 0 6px}
-.searchbar input{padding:16px 20px}
-.tgl{padding:14px 20px}
-#count{margin:14px 2px 18px}
-#list{gap:20px}
-.row{padding:22px}
-.card-head{gap:16px;margin-bottom:14px}
-.row .ds{line-height:1.6}
-.row .meta{margin-top:18px;padding-top:16px;border-top:2px dashed #efe3c2}
-.prompt-txt{margin-top:14px;padding:15px 17px}
-.copy{margin-top:14px}
-.more{margin-top:52px}
-.more-grid{gap:16px}
-.more-card{padding:20px}
-footer{margin-top:48px;padding-bottom:8px}
-@media(max-width:640px){
-  .layout{padding:0 16px}
-  #list{grid-template-columns:1fr;gap:16px}
-  .row{padding:18px}
-  .searchbar input{flex:1 1 100%}
-  .tgl{flex:1}
-  .hero h1{letter-spacing:-1px}
-}
-</style></head><body>
-<div class="layout">
-<aside>
-  <div class="logo">🤖 Syn<span>vora</span></div>
-  <div class="tag">Where ideas meet AI. Find the right tool, and the right words to use it.</div>
-  <button class="navbtn on" id="navTools" onclick="showTab('tools')">🛠️ AI Tools <span class="n" id="nTools"></span></button>
-  <button class="navbtn" id="navPrompts" onclick="showTab('prompts')">💬 Prompts <span class="n" id="nPrompts"></span></button>
-  <div class="side-h">Categories</div>
-  <div id="catList"></div>
-  <div class="side-foot">100% free · No sign-up<br>Curated by <b>nuvish</b><br><br><a href="#" onclick="shareTool(this);return false" style="color:var(--acc);font-weight:700">↗ Share Synvora</a></div>
-</aside>
-<main>
-  <div class="mobile-nav">
-    <button id="mTools" class="on" onclick="showTab('tools')">🛠️ AI Tools</button>
-    <button id="mPrompts" onclick="showTab('prompts')">💬 Prompts</button>
-  </div>
-  <div class="hero">
-    <h1>Find the right <em>AI</em> for the job.</h1>
-    <p>Hand-picked AI tools and ready-to-use prompts — free, no sign-up, no noise.</p>
-  </div>
-  <div class="searchbar">
-    <input id="q" type="search" placeholder="Search tools or prompts…">
-    <button class="tgl" id="freeTgl" onclick="toggleFree(this)">🆓 Free only</button>
-    <button class="tgl" id="favTgl" onclick="toggleFav(this)">⭐ Favorites</button>
-  </div>
-  <div id="count"></div>
-  <div id="list"></div>
-  <div class="more"><h2>More free tools by nuvish</h2><div class="more-grid" id="moreGrid"></div></div>
-  <footer>Made with ♥ by nuvish · Listings are curated — pricing may change, check the tool's site.</footer>
-</main>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: linear-gradient(180deg, #f3f0ff, #eef2ff 45%, #f8fafc); background-attachment: fixed; color: #111827; }
+  header.top { background: linear-gradient(120deg, #1e3a5f, #4c1d95, #7c3aed, #2563eb); background-size: 220% 220%; animation: gradShift 14s ease infinite; color: #fff; padding: 30px 22px 26px; box-shadow: 0 10px 30px rgba(76, 29, 149, .25); }
+  @keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  header.top h1 { font-size: 40px; letter-spacing: -0.5px; }
+  header.top h1 span { background: linear-gradient(90deg, #c4b5fd, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header.top p { color: #e0e7ff; margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .stat { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; }
+  .toolbar { max-width: 1200px; margin: 0 auto; padding: 20px 20px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .toolbar input { flex: 1; min-width: 220px; padding: 13px 18px; border: 1.5px solid #e0e7ff; border-radius: 999px; font-size: 15px; font-family: inherit; background: #fff; box-shadow: 0 4px 18px rgba(124, 58, 237, .10); }
+  .toolbar input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(124, 58, 237, .15); }
+  #count { font-size: 13.5px; color: #6b7280; font-weight: 600; white-space: nowrap; }
+  .tabs { max-width: 1200px; margin: 0 auto; padding: 16px 20px 0; display: flex; gap: 10px; }
+  .tab { padding: 11px 20px; border-radius: 999px; border: 2px solid #e5e7eb; background: #fff; font-weight: 700; cursor: pointer; font-size: 14.5px; font-family: inherit; transition: all .2s; }
+  .tab.on { background: linear-gradient(135deg, #7c3aed, #2563eb); border-color: transparent; color: #fff; box-shadow: 0 8px 20px rgba(124, 58, 237, .35); }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px 20px 30px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { padding: 8px 15px; border-radius: 999px; border: 1.5px solid #e5e7eb; background: #fff; cursor: pointer; font-size: 13.5px; font-weight: 600; font-family: inherit; transition: all .2s; }
+  .chip.on { background: linear-gradient(135deg, #1e3a5f, #7c3aed); border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(30, 58, 95, .30); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { display: block; background: #fff; border-radius: 16px; padding: 18px; border: 1px solid #ede9fe; box-shadow: 0 4px 16px rgba(76, 29, 149, .06); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  a.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(124, 58, 237, .18); border-color: #ddd6fe; }
+  .card .row { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .card .nm { font-size: 17px; font-weight: 800; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .p-Free { background: #dcfce7; color: #15803d; }
+  .p-Freemium { background: #fef3c7; color: #92400e; }
+  .p-Paid { background: #e2e8f0; color: #475569; }
+  .cat { font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; margin-top: 4px; background: linear-gradient(90deg, #7c3aed, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .desc { font-size: 14px; color: #4b5563; margin-top: 8px; line-height: 1.55; }
+  .go { font-size: 13.5px; font-weight: 700; color: #7c3aed; margin-top: 12px; }
+  .prompt { background: #f5f3ff; border: 1px solid #ede9fe; border-radius: 8px; padding: 12px; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; margin-top: 10px; }
+  .copy { margin-top: 12px; background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(124, 58, 237, .30); }
+  .copy:active { transform: scale(.97); }
+  .empty { text-align: center; color: #6b7280; padding: 40px 10px; font-size: 15px; }
+  .tools { max-width: 1200px; margin: 0 auto; padding: 0 20px 30px; }
+  .tools h2 { font-size: 22px; color: #1e3a5f; margin-bottom: 14px; }
+  .share-sec { text-align: center; padding: 10px 20px 26px; }
+  .share-sec h2 { font-size: 22px; color: #1e3a5f; margin-bottom: 14px; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .tool-card { display: block; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 16px rgba(0, 0, 0, .06); text-decoration: none; color: inherit; border-top: 4px solid var(--acc, #1e3a5f); transition: transform .2s, box-shadow .2s; }
+  .tool-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(124, 58, 237, .16); }
+  .tool-card .ic { font-size: 28px; }
+  .tool-card .nm { font-size: 17px; font-weight: 800; color: #1e3a5f; margin-top: 8px; }
+  .tool-card .ct { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--acc, #1e3a5f); font-weight: 700; margin-top: 2px; }
+  .tool-card .ds { font-size: 13.5px; color: #4b5563; margin-top: 6px; line-height: 1.5; }
+  .tool-card .go { font-size: 13.5px; font-weight: 700; color: var(--acc, #1e3a5f); margin-top: 10px; }
+  footer.page { text-align: center; font-size: 13px; color: #6b7280; padding: 10px 20px 26px; line-height: 1.6; }
+  footer.page b { color: #e11d48; }
+  @media (max-width: 600px) {
+    header.top { padding: 22px 16px; }
+    header.top h1 { font-size: 30px; }
+    .toolbar input { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🤖 Syn<span>vora</span></h1>
+  <p>Where Ideas Meet AI — find the right AI for the job, and the right words to use it. 100% free, no sign-up.</p>
+  <div class="stats"><span class="stat">🛠️ 36 AI tools</span><span class="stat">💬 24 prompts</span><span class="stat">✨ 100% free, no sign-up</span></div>
+</header>
+<div class="toolbar">
+  <input id="q" placeholder="Search tools or prompts…">
+  <span id="count"></span>
 </div>
+<div class="tabs">
+  <button class="tab on" id="tabTools" onclick="showTab('tools')">🛠️ AI Tools</button>
+  <button class="tab" id="tabPrompts" onclick="showTab('prompts')">💬 Prompts</button>
+</div>
+<main>
+  <section id="toolsSec">
+    <div class="chips" id="toolChips">
+      <button class="chip on" onclick="setCat('tools','All',this)">All</button>
+      <button class="chip" onclick="setCat('tools','Chat',this)">Chat</button>
+      <button class="chip" onclick="setCat('tools','Image',this)">Image</button>
+      <button class="chip" onclick="setCat('tools','Video',this)">Video</button>
+      <button class="chip" onclick="setCat('tools','Code',this)">Code</button>
+      <button class="chip" onclick="setCat('tools','Writing',this)">Writing</button>
+      <button class="chip" onclick="setCat('tools','Audio',this)">Audio</button>
+      <button class="chip" onclick="setCat('tools','Productivity',this)">Productivity</button>
+    </div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+  <section id="promptsSec" style="display:none">
+    <div class="chips" id="promptChips">
+      <button class="chip on" onclick="setCat('prompts','All',this)">All</button>
+      <button class="chip" onclick="setCat('prompts','Writing',this)">Writing</button>
+      <button class="chip" onclick="setCat('prompts','Coding',this)">Coding</button>
+      <button class="chip" onclick="setCat('prompts','Marketing',this)">Marketing</button>
+      <button class="chip" onclick="setCat('prompts','Study',this)">Study</button>
+      <button class="chip" onclick="setCat('prompts','Business',this)">Business</button>
+      <button class="chip" onclick="setCat('prompts','Image',this)">Image</button>
+      <button class="chip" onclick="setCat('prompts','Fun',this)">Fun</button>
+    </div>
+    <div class="grid" id="promptGrid"></div>
+  </section>
+</main>
+<section class="share-sec">
+  <h2>Share this tool</h2>
+  <button class="tab on" onclick="shareTool(this)">↗ Share this tool</button>
+</section>
+<section class="tools">
+  <h2>More free tools by nuvish</h2>
+  <div class="tools-grid">
+    <a class="tool-card" style="--acc:#4f46e5" href="https://nuvishh.github.io/Beamo-Web/" target="_blank" rel="noopener">
+      <div class="ic">📤</div><div class="nm">Beamo Web</div><div class="ct">File sharing</div>
+      <div class="ds">Share files between browsers — no app, no uploads, fully private.</div>
+      <div class="go">Open →</div>
+    </a>
+    <a class="tool-card" style="--acc:#e11d48" href="https://nuvishh.github.io/LinkGrid/" target="_blank" rel="noopener">
+      <div class="ic">🔳</div><div class="nm">LinkGrid</div><div class="ct">QR codes</div>
+      <div class="ds">QR codes that never expire, in your style — links, WiFi, UPI and more.</div>
+      <div class="go">Open →</div>
+    </a>
+    <a class="tool-card" style="--acc:#0f766e" href="https://nuvishh.github.io/SlimByte/" target="_blank" rel="noopener">
+      <div class="ic">🖼️</div><div class="nm">SlimByte</div><div class="ct">Images</div>
+      <div class="ds">Compress images right in your browser — private, fast, no uploads.</div>
+      <div class="go">Open →</div>
+    </a>
+    <a class="tool-card" style="--acc:#c026d3" href="https://nuvishh.github.io/InstaKit/" target="_blank" rel="noopener">
+      <div class="ic">📸</div><div class="nm">InstaKit</div><div class="ct">Instagram</div>
+      <div class="ds">Find who does not follow you back, plus fans, mutuals and more.</div>
+      <div class="go">Open →</div>
+    </a>
+    <a class="tool-card" style="--acc:#1e3a5f" href="https://nuvishh.github.io/InvoKit/" target="_blank" rel="noopener">
+      <div class="ic">🧾</div><div class="nm">InvoKit</div><div class="ct">Invoices</div>
+      <div class="ds">Free GST invoice generator with templates, discount and shipping.</div>
+      <div class="go">Open →</div>
+    </a>
+  </div>
+</section>
+<footer class="page">Made with <b>♥</b> by nuvish · Listings are curated — pricing may change, check the tool's site.</footer>
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 const TOOLS = [
   {n:'ChatGPT', d:'The most popular AI chatbot for writing, coding, brainstorming and everyday questions.', c:'Chat', p:'Freemium', u:'https://chatgpt.com'},
   {n:'Claude', d:'Anthropic AI assistant known for long documents, careful reasoning and coding.', c:'Chat', p:'Freemium', u:'https://claude.ai'},
@@ -185,50 +207,73 @@ const PROMPTS = [
   {t:'Story starter', c:'Fun', x:'Start a short story with this premise: [premise]. Write the first 200 words with a strong hook and one surprising twist at the end.'},
   {t:'Travel itinerary', c:'Fun', x:'Plan a [number]-day trip to [place] on a budget of [budget]. Include must-see places, local food to try, and one offbeat experience per day.'}
 ];
-const MORE=[
- {n:'Beamo Web',i:'📤',d:'Share files between browsers — no app, no uploads.',u:'https://beamo.nuvish.dev',a:'#38bdf8'},
- {n:'LinkGrid',i:'🔳',d:'QR codes that never expire, in your style.',u:'https://linkgrid.nuvish.dev',a:'#818cf8'},
- {n:'SlimByte',i:'🖼️',d:'Compress images in your browser — private, fast.',u:'https://slimbyte.nuvish.dev',a:'#34d399'},
- {n:'InstaKit',i:'📸',d:'Find who does not follow you back on Instagram.',u:'https://instakit.nuvish.dev',a:'#f472b6'},
- {n:'InvoKit',i:'🧾',d:'Free GST invoice generator with templates.',u:'https://nuvish.dev/InvoKit/',a:'#fbbf24'}];
-let tab='tools',cat='All',q='',freeOnly=false,favOnly=false,shown=[];
-let favs=JSON.parse(localStorage.getItem('synvora-favs')||'[]');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const hues=['#0284c7','#6366f1','#db2777','#059669','#d97706','#7c3aed','#0891b2','#dc2626'];
-const hue=n=>hues[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%hues.length];
-const isFav=k=>favs.includes(k);
-function toggleFavItem(e,k){e.preventDefault();e.stopPropagation();favs=isFav(k)?favs.filter(f=>f!==k):[...favs,k];localStorage.setItem('synvora-favs',JSON.stringify(favs));render();}
-const star=k=>'<button class="fav" onclick="toggleFavItem(event,\''+k.replace(/'/g,"\\'")+'\')">'+(isFav(k)?'⭐':'☆')+'</button>';
-function cats(){return ['All',...new Set((tab==='tools'?TOOLS:PROMPTS).map(x=>x.c))];}
-function renderCats(){$('catList').innerHTML=cats().map(c=>'<button class="catbtn'+(c===cat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');}
-function setCat(c){cat=c;renderCats();render();}
-function showTab(t){tab=t;cat='All';
- $('navTools').classList.toggle('on',t==='tools');$('navPrompts').classList.toggle('on',t==='prompts');
- $('mTools').classList.toggle('on',t==='tools');$('mPrompts').classList.toggle('on',t==='prompts');
- $('freeTgl').style.display=t==='tools'?'':'none';renderCats();render();}
-function toggleFree(b){freeOnly=!freeOnly;b.classList.toggle('on',freeOnly);render();}
-function toggleFav(b){favOnly=!favOnly;b.classList.toggle('on',favOnly);render();}
-function render(){
- if(tab==='tools'){
-  const list=TOOLS.filter(t=>(cat==='All'||t.c===cat)&&(!freeOnly||t.p==='Free')&&(!favOnly||isFav('tool:'+t.n))&&(t.n+' '+t.d+' '+t.c).toLowerCase().includes(q));
-  $('count').textContent=list.length+' of '+TOOLS.length+' tools';
-  $('list').innerHTML=list.length?list.map(t=>{const dom=new URL(t.u).hostname;return '<a class="row" href="'+t.u+'" target="_blank" rel="noopener"><div class="card-head"><div class="logo-wrap"><img class="tool-logo" src="https://www.google.com/s2/favicons?domain='+dom+'&sz=128" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="avatar" style="display:none;background:linear-gradient(135deg,'+hue(t.n)+',#1e293b)">'+esc(t.n[0])+'</div></div><div class="mid"><div class="nm">'+esc(t.n)+'</div><div class="catlab">'+t.c+'</div></div>'+star('tool:'+t.n)+'</div><div class="ds">'+esc(t.d)+'</div><div class="meta"><span class="badge p-'+t.p+'">'+t.p+'</span><span class="go">Visit →</span></div></a>';}).join(''):'<div class="empty">No tools match — try another search.</div>';
- }else{
-  shown=PROMPTS.filter(p=>(cat==='All'||p.c===cat)&&(!favOnly||isFav('prompt:'+p.t))&&(p.t+' '+p.x+' '+p.c).toLowerCase().includes(q));
-  $('count').textContent=shown.length+' of '+PROMPTS.length+' prompts';
-  $('list').innerHTML=shown.length?shown.map((p,i)=>'<div class="row" style="display:block"><div style="display:flex;gap:14px;align-items:center"><div class="avatar" style="background:linear-gradient(135deg,'+hue(p.t)+',#1e293b)">💬</div><div class="mid"><div class="nm">'+esc(p.t)+'</div><div class="catlab">'+p.c+'</div></div>'+star('prompt:'+p.t)+'</div><div class="prompt-txt">'+esc(p.x)+'</div><button class="copy" onclick="copyPrompt(this,'+i+')">📋 Copy prompt</button></div>').join(''):'<div class="empty">No prompts match — try another search.</div>';
- }
+let tab = 'tools', toolCat = 'All', promptCat = 'All', q = '';
+let shownPrompts = [];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function showTab(t){
+  tab = t;
+  $('tabTools').className = 'tab' + (t === 'tools' ? ' on' : '');
+  $('tabPrompts').className = 'tab' + (t === 'prompts' ? ' on' : '');
+  $('toolsSec').style.display = t === 'tools' ? 'block' : 'none';
+  $('promptsSec').style.display = t === 'prompts' ? 'block' : 'none';
+  render();
 }
-function copyPrompt(btn,i){const txt=shown[i].x;const done=()=>{btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='📋 Copy prompt',1500);};
- if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done).catch(()=>fb(txt,done));else fb(txt,done);}
-function fb(txt,done){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
-async function shareTool(btn){const url=location.href;
- if(navigator.share){try{await navigator.share({title:document.title,url});return;}catch(e){if(e.name==='AbortError')return;}}
- try{await navigator.clipboard.writeText(url);btn.textContent='Copied ✓';}catch(e){}}
-$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
-$('nTools').textContent=TOOLS.length;$('nPrompts').textContent=PROMPTS.length;
-$('moreGrid').innerHTML=MORE.map(m=>'<a class="more-card" style="--a:'+m.a+'" href="'+m.u+'" target="_blank" rel="noopener"><div style="font-size:26px">'+m.i+'</div><div class="nm">'+m.n+'</div><div class="ds">'+m.d+'</div></a>').join('');
-renderCats();render();
+function setCat(type, c, btn){
+  if (type === 'tools') toolCat = c; else promptCat = c;
+  $(type === 'tools' ? 'toolChips' : 'promptChips').querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+function render(){ if (tab === 'tools') renderTools(); else renderPrompts(); }
+function renderTools(){
+  const list = TOOLS.filter(t => (toolCat === 'All' || t.c === toolCat) && (t.n + ' ' + t.d + ' ' + t.c).toLowerCase().includes(q));
+  $('count').textContent = list.length + ' of ' + TOOLS.length + ' tools';
+  $('toolGrid').innerHTML = list.length ? list.map(t =>
+    '<a class="card" href="' + t.u + '" target="_blank" rel="noopener"><div class="row"><span class="nm">' + esc(t.n) + '</span><span class="badge p-' + t.p + '">' + t.p + '</span></div><div class="cat">' + t.c + '</div><div class="desc">' + esc(t.d) + '</div><div class="go">Visit →</div></a>'
+  ).join('') : '<div class="empty">No tools match — try another search or category.</div>';
+}
+function renderPrompts(){
+  shownPrompts = PROMPTS.filter(p => (promptCat === 'All' || p.c === promptCat) && (p.t + ' ' + p.x + ' ' + p.c).toLowerCase().includes(q));
+  $('count').textContent = shownPrompts.length + ' of ' + PROMPTS.length + ' prompts';
+  $('promptGrid').innerHTML = shownPrompts.length ? shownPrompts.map((p, i) =>
+    '<div class="card"><div class="row"><span class="nm">' + esc(p.t) + '</span><span class="badge" style="background:#ede9fe;color:#6d28d9">' + p.c + '</span></div><div class="prompt">' + esc(p.x) + '</div><button class="copy" onclick="copyPrompt(this,' + i + ')">📋 Copy prompt</button></div>'
+  ).join('') : '<div class="empty">No prompts match — try another search or category.</div>';
+}
+function copyPrompt(btn, i){
+  const txt = shownPrompts[i].x;
+  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = '📋 Copy prompt', 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  ta.remove();
+}
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+renderTools();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0190c2acb1d3447681b44cb1c8fb3c0a"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- synvora v3 2026-12-16 --></body></html>
+<script>
+async function shareTool(btn){
+  var url = location.href, title = document.title;
+  var done = function(msg){ if(!btn) return; var old = btn.textContent; btn.textContent = msg; setTimeout(function(){ btn.textContent = old; }, 1600); };
+  if (navigator.share) {
+    try { await navigator.share({title: title, url: url}); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); done('Copied ✓'); return; }
+  catch (e) {}
+  var ta = document.createElement('textarea');
+  ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done('Copied ✓'); } catch (e) {}
+  ta.remove();
+}
+</script>
+</body>
+</html>
